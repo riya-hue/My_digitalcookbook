@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>My Cookbook</title>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🍳 My Digital Cookbook</h1>
+        <p class="tagline">Smart cooking starts with a smart pantry!</p>
+        <!-- Moved nav button inside header -->
+        <div class="nav-buttons">
+          <a href="meal-planner.html" class="nav-btn">📅 Meal Planner</a>
+        </div>
+      </header>
+
+      <!-- Pantry Items Reference Chart -->
+      <div class="chart-section">
+        <h2>📊 Pantry Items Reference</h2>
+        <div class="chart-grid">
+          <div class="chart-category">
+            <h3>🥦 Vegetables</h3>
+            <div class="chart-items">
+              <span>tomatoes</span><span>carrots</span
+              ><span>bell peppers</span> <span>onions</span><span>garlic</span
+              ><span>potatoes</span> <span>spinach</span><span>broccoli</span
+              ><span>mushrooms</span>
+            </div>
+          </div>
+
+          <div class="chart-category">
+            <h3>🍎 Fruits</h3>
+            <div class="chart-items">
+              <span>apples</span><span>bananas</span><span>oranges</span>
+              <span>lemons</span><span>grapes</span><span>strawberries</span>
+            </div>
+          </div>
+
+          <div class="chart-category">
+            <h3>🌾 Grains & Pasta</h3>
+            <div class="chart-items">
+              <span>rice</span><span>pasta</span><span>bread</span>
+              <span>flour</span><span>oats</span><span>cereal</span>
+            </div>
+          </div>
+
+          <div class="chart-category">
+            <h3>🥛 Dairy & Alternatives</h3>
+            <div class="chart-items">
+              <span>milk</span><span>cheese</span><span>butter</span>
+              <span>yogurt</span><span>eggs</span><span>cream</span>
+            </div>
+          </div>
+
+          <div class="chart-category">
+            <h3>🍗 Protein Sources</h3>
+            <div class="chart-items">
+              <span>chicken</span><span>beef</span><span>fish</span>
+              <span>tofu</span><span>lentils</span><span>beans</span>
+            </div>
+          </div>
+
+          <div class="chart-category">
+            <h3>🧂 Pantry Staples</h3>
+            <div class="chart-items">
+              <span>salt</span><span>pepper</span><span>sugar</span>
+              <span>olive oil</span><span>soy sauce</span><span>vinegar</span>
+              <span>honey</span><span>ketchup</span><span>mustard</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-area">
+        <div class="pantry-section">
+          <h2>📥 My Pantry</h2>
+          <div class="add-item">
+            <input
+              type="text"
+              id="itemInput"
+              placeholder="Type item name (refer chart above)"
+            />
+            <button onclick="addItem()">Add to Pantry</button>
+          </div>
+          <div class="pantry-stats">
+            <span>Items: <strong id="itemCount">0</strong></span>
+            <span>Can make: <strong id="recipeCount">0</strong> recipes</span>
+          </div>
+          <div id="pantryList" class="pantry-list"></div>
+        </div>
+
+        <div class="recipes-section">
+          <h2>👨‍🍳 Recipe Suggestions</h2>
+          <button onclick="findRecipes()" class="find-btn">
+            🔍 Find Recipes I Can Make
+          </button>
+          <div id="recipeResults" class="recipe-results"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="scripts/pantry.js"></script>
+    <script src="scripts/recipes.js"></script>
+    <script src="scripts/app.js"></script>
+    <script>
+      // Make chart items clickable
+      document.addEventListener("DOMContentLoaded", function () {
+        const chartItems = document.querySelectorAll(".chart-items span");
+        chartItems.forEach((item) => {
+          item.addEventListener("click", function () {
+            const itemName = this.textContent;
+            document.getElementById("itemInput").value = itemName;
+            document.getElementById("itemInput").focus();
+          });
+        });
+      });
+    </script>
+    <script src="scripts/shared-data.js"></script>
+    <script src="scripts/pantry.js"></script>
+    <script src="scripts/recipes.js"></script>
+    <script src="scripts/app.js"></script>
+  </body>
+</html>

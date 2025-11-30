@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Meal Planner - My Cookbook</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/planner.css" />
+  </head>
+  <body>
+    <head>
+      <title>Meal Planner - My Cookbook</title>
+      <link rel="stylesheet" href="styles/main.css" />
+      <link rel="stylesheet" href="styles/planner.css" />
+    </head>
+    <body>
+      <!-- Your existing HTML content -->
+
+      <script src="scripts/shared-data.js"></script>
+      <script src="scripts/meal-planner.js"></script>
+    </body>
+    <div class="container">
+      <header>
+        <h1>📅 Weekly Meal Planner</h1>
+        <div class="nav-buttons">
+          <a href="index.html" class="nav-btn">← Back to Pantry</a>
+        </div>
+      </header>
+
+      <div class="planner-container">
+        <!-- Available Recipes Sidebar -->
+        <div class="recipes-sidebar">
+          <h3>🍳 Available Recipes</h3>
+          <div id="availableRecipes" class="recipes-list">
+            <!-- Recipes will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Weekly Calendar -->
+        <div class="calendar-section">
+          <div class="week-navigation">
+            <button onclick="changeWeek(-1)">← Previous Week</button>
+            <h3 id="weekDisplay">This Week</h3>
+            <button onclick="changeWeek(1)">Next Week →</button>
+          </div>
+
+          <div class="week-calendar">
+            <div class="day-column">
+              <div class="day-header">Monday</div>
+              <div
+                class="meal-slot breakfast"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Breakfast</small>
+              </div>
+              <div
+                class="meal-slot lunch"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Lunch</small>
+              </div>
+              <div
+                class="meal-slot dinner"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Dinner</small>
+              </div>
+            </div>
+
+            <div class="day-column">
+              <div class="day-header">Tuesday</div>
+              <div
+                class="meal-slot breakfast"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Breakfast</small>
+              </div>
+              <div
+                class="meal-slot lunch"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Lunch</small>
+              </div>
+              <div
+                class="meal-slot dinner"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Dinner</small>
+              </div>
+            </div>
+
+            <!-- Add Wednesday, Thursday, Friday, Saturday, Sunday similarly -->
+            <div class="day-column">
+              <div class="day-header">Wednesday</div>
+              <div
+                class="meal-slot"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Breakfast</small>
+              </div>
+              <div
+                class="meal-slot"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Lunch</small>
+              </div>
+              <div
+                class="meal-slot"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Dinner</small>
+              </div>
+            </div>
+
+            <div class="day-column">
+              <div class="day-header">Thursday</div>
+              <div
+                class="meal-slot"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Breakfast</small>
+              </div>
+              <div
+                class="meal-slot"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Lunch</small>
+              </div>
+              <div
+                class="meal-slot"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Dinner</small>
+              </div>
+            </div>
+
+            <div class="day-column">
+              <div class="day-header">Friday</div>
+              <div
+                class="meal-slot"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Breakfast</small>
+              </div>
+              <div
+                class="meal-slot"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Lunch</small>
+              </div>
+              <div
+                class="meal-slot"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Dinner</small>
+              </div>
+            </div>
+
+            <div class="day-column">
+              <div class="day-header">Saturday</div>
+              <div
+                class="meal-slot"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Breakfast</small>
+              </div>
+              <div
+                class="meal-slot"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Lunch</small>
+              </div>
+              <div
+                class="meal-slot"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Dinner</small>
+              </div>
+            </div>
+
+            <div class="day-column">
+              <div class="day-header">Sunday</div>
+              <div
+                class="meal-slot"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Breakfast</small>
+              </div>
+              <div
+                class="meal-slot"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Lunch</small>
+              </div>
+              <div
+                class="meal-slot"
+                ondrop="dropMeal(event)"
+                ondragover="allowDrop(event)"
+              >
+                <small>Dinner</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nutrition & Shopping List Panel -->
+      <div class="tools-panel">
+        <div class="nutrition-section">
+          <h3>🍎 Nutrition Info</h3>
+          <div id="nutritionDisplay">
+            <p>Drag a recipe to see nutrition info</p>
+          </div>
+        </div>
+
+        <div class="shopping-section">
+          <h3>🛒 Weekly Shopping List</h3>
+          <button onclick="generateShoppingList()" class="generate-btn">
+            Generate List
+          </button>
+          <div id="shoppingList" class="shopping-list">
+            <!-- Shopping list appears here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="scripts/recipes.js"></script>
+    <script src="scripts/meal-planner.js"></script>
+  </body>
+</html>
